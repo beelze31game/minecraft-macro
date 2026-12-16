@@ -1,0 +1,30 @@
+name: Build Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pynput pyinstaller
+      - run: pyinstaller --onefile --windowed --name mincraft-macro --icon golem.ico --add-data 'golem.ico;.' app.py
+      - run: Compress-Archive -Path dist/mincraft-macro.exe,README.md -DestinationPath mincraft-macro.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mincraft-macro
+          path: |
+            dist/mincraft-macro.exe
+            mincraft-macro.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          files: |
+            dist/mincraft-macro.exe
+            mincraft-macro.zip

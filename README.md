@@ -1,0 +1,3 @@
+# Mincraft Macro — prototype
+Décompresser le ZIP source à la racine du dépôt, y compris .github/workflows/build.yml. Dans GitHub Actions, lancer Build Windows si nécessaire. Télécharger les fichiers dans Releases.
+F8 dans Minecraft : enregistrer ; F9 : terminer ; + et - du pavé numérique : lecture et arrêt. Sauvegarder et charger les macros JSON depuis l'interface. La lecture s'arrête si Minecraft perd le focus. Ne pas utiliser avec Overwatch. Prototype non testé sous Windows : les mouvements absolus peuvent ne pas fonctionner avec la caméra Minecraft. Pas encore de mode autoclicker indépendant ni de commandes prédéfinies. Utiliser uniquement sur les serveurs autorisant les macros.
